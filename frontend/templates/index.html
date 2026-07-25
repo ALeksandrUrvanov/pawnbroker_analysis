@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawnbroker Analyzer - Система речевой аналитики</title>
+    <link href="/static/libs/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/libs/fontawesome/all.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <!-- Заголовок -->
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <h1 class="display-4">
+                    <i class="fas fa-gem"></i>
+                    Pawnbroker Analyzer
+                </h1>
+                <p class="lead text-muted">Система речевой аналитики товароведов компании «Ломбард»</p>
+            </div>
+        </div>
+        
+        <!-- Загрузка файлов -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="file-upload-container">
+                    <h4 class="text-center mb-4">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Загрузка видеофайлов
+                    </h4>
+                    
+                    <!-- Drag & Drop зона -->
+                    <div class="drop-zone" id="drop-zone">
+                        <div class="drop-zone-content">
+                            <div class="drop-zone-icon">
+                                <i class="fas fa-file-audio"></i>
+                            </div>
+                            <div class="drop-zone-text">
+                                Перетащите видео файлы сюда
+                            </div>
+                            <div class="drop-zone-subtext">
+                                Поддерживаемые форматы: AVI, MP4 (до 10 GB суммарно)
+                            </div>
+                            <button type="button" class="btn file-select-btn" id="file-select-btn">
+                                <i class="fas fa-folder-open"></i>
+                                Выбрать файлы
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Скрытый input для файлов -->
+                    <input type="file" id="file-input" class="file-input" accept=".avi,.mp4" multiple />
+                    
+                    <!-- Список выбранных файлов -->
+                    <div class="files-list-container" id="files-list-container">
+                        <div class="files-list-header">
+                            <div class="files-count">
+                                <i class="fas fa-video me-2"></i>
+                                <span id="files-count-text">Файлы не выбраны</span>
+                            </div>
+                            <div class="files-total-info">
+                                <span id="files-total-size" class="me-3">
+                                    <i class="fas fa-weight-hanging me-1"></i>0 MB
+                                </span>
+                                <span id="files-total-duration">
+                                    <i class="fas fa-clock me-1"></i>-
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Список файлов с drag-and-drop -->
+                        <div class="files-list" id="files-list">
+                            <!-- Файлы будут добавлены динамически через JS -->
+                        </div>
+                    </div>
+                        
+                        <!-- Прогресс-бар -->
+                        <div class="progress-container" id="progress-container">
+                            <div class="progress-label">
+                                <span class="progress-text" id="progress-text">Загрузка...</span>
+                                <span class="progress-percentage" id="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Кнопка анализа -->
+                        <button type="button" class="btn analyze-btn" id="analyze-btn" disabled>
+                            Начать анализ видео
+                        </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-container" id="results-container">
+            
+
+        
+        </div> <!-- end results-container -->
+    </div>
+
+    <!-- Лог ошибок -->
+    <div class="row" id="error-log" style="display: none;">
+        <div class="col-12">
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Ошибка
+                    </h5>
+                    <div id="error-messages" class="alert alert-danger"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="/static/libs/bootstrap/bootstrap.bundle.min.js"></script>
+    <!-- SortableJS для drag-and-drop -->
+    <script src="/static/libs/sortablejs/Sortable.min.js"></script>
+    <!-- Основной скрипт -->
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html> 

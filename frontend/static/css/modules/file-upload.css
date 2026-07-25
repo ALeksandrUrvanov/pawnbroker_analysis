@@ -1,0 +1,447 @@
+/* Стили для компонента загрузки файлов */
+
+/* Кнопка анализа */
+.btn-processing {
+    position: relative;
+    pointer-events: none;
+}
+
+/* Анимация для кнопки во время обработки - используется общая pulse из base.css */
+
+/* Более специфичный селектор для кнопки в состоянии обработки */
+.btn.btn-processing,
+.btn.btn-processing:disabled,
+.analyze-btn.btn-processing,
+.analyze-btn.btn-processing:disabled {
+    background: var(--secondary-gradient) !important;
+    color: white !important;
+    font-weight: var(--font-weight-semibold) !important;
+    font-size: 1.2rem !important;
+    /* Убираем анимацию pulse для одинакового вида с file-select-btn */
+    opacity: 1 !important;
+    box-shadow: var(--shadow-blue) !important;
+    border: none !important;
+    cursor: default !important;
+    transform: none !important;
+}
+
+/* Стиль для спиннера внутри кнопки */
+.btn-processing .spinner-border,
+.btn-processing .spinner-border-sm {
+    color: white !important;
+}
+
+/* Основной контейнер загрузки */
+.file-upload-container {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-light);
+    border: 2px dashed var(--pale-blue);
+    transition: var(--transition-colors);
+}
+
+/* Drag & Drop зона */
+.drop-zone {
+    border: 3px dashed var(--light-blue);
+    border-radius: var(--radius-lg);
+    padding: 40px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(147, 197, 253, 0.2), rgba(96, 165, 250, 0.1));
+    transition: var(--transition-colors);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.drop-zone:hover {
+    border-color: var(--blue);
+    background: linear-gradient(135deg, rgba(147, 197, 253, 0.25), rgba(96, 165, 250, 0.15));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-blue);
+}
+
+.drop-zone.drag-over {
+    border-color: var(--accent-cyan);
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.3), rgba(59, 130, 246, 0.2));
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+}
+
+.drop-zone-icon {
+    font-size: 3rem;
+    color: var(--blue);
+    margin-bottom: 15px;
+    transition: var(--transition-base);
+}
+
+.drop-zone:hover .drop-zone-icon {
+    color: var(--accent-cyan);
+    transform: scale(1.1);
+}
+
+.drop-zone-text {
+    font-size: 1.2rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+}
+
+.drop-zone-subtext {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* Скрытый input для файлов */
+.file-input {
+    display: none;
+}
+
+/* Кнопка выбора файла */
+.file-select-btn {
+    background: var(--secondary-gradient) !important;
+    border: none !important;
+    color: white !important;
+    padding: 12px 25px !important;
+    border-radius: var(--radius-xl) !important;
+    font-weight: var(--font-weight-semibold) !important;
+    font-size: 1.2rem !important;
+    box-shadow: var(--shadow-blue) !important;
+    transition: var(--transition-transform) !important;
+    margin-top: 15px;
+    /* Расширяю кнопку на 30% */
+    width: 130%;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Стиль для иконки в кнопке "Выбрать файл" */
+.file-select-btn i {
+    color: white !important;
+    /* Увеличиваю размер иконки в 2 раза (с 0.85rem до 1.7rem) */
+    font-size: 1.7rem !important;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.file-select-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5) !important;
+}
+
+/* Прогресс-бар */
+.progress-container {
+    margin-top: 20px;
+    display: none;
+    background: linear-gradient(135deg, rgba(147, 197, 253, 0.1), rgba(96, 165, 250, 0.05));
+    padding: 15px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--pale-blue);
+}
+
+.progress-container.show {
+    display: block;
+    animation: slideInProgress 0.3s ease-out;
+}
+
+@keyframes slideInProgress {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.progress-text {
+    font-weight: var(--font-weight-semibold);
+    color: var(--dark-blue);
+    display: flex;
+    align-items: center;
+}
+
+/* Удаляю точку перед текстом загрузки */
+.progress-text::before {
+    display: none;
+}
+
+.progress-percentage {
+    font-weight: var(--font-weight-bold);
+    color: var(--blue);
+    background: linear-gradient(135deg, rgba(147, 197, 253, 0.3), rgba(96, 165, 250, 0.2));
+    padding: 4px 10px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--pale-blue);
+}
+
+.progress-bar-wrapper {
+    background: rgba(147, 197, 253, 0.3);
+    border-radius: var(--radius-sm);
+    height: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    background: var(--secondary-gradient);
+    height: 100%;
+    border-radius: var(--radius-sm);
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3);
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Кнопка анализа */
+.analyze-btn {
+    background: var(--secondary-gradient) !important;
+    border: none !important;
+    color: white !important;
+    padding: 15px 30px !important;
+    border-radius: var(--radius-xl) !important;
+    font-weight: var(--font-weight-semibold) !important;
+    font-size: 1.2rem !important;
+    box-shadow: var(--shadow-blue) !important;
+    transition: var(--transition-transform) !important;
+    margin-top: 20px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.analyze-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.7s ease;
+}
+
+.analyze-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5) !important;
+}
+
+.analyze-btn:hover::before {
+    left: 100%;
+}
+
+/* Стиль для disabled только если НЕ в состоянии processing */
+.analyze-btn:disabled:not(.btn-processing) {
+    background: linear-gradient(135deg, #9ca3af, #d1d5db) !important;
+    color: #6b7280 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: var(--shadow-light) !important;
+}
+
+.analyze-btn i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+    vertical-align: middle;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .file-upload-container {
+        padding: 20px;
+    }
+    
+    .drop-zone {
+        padding: 30px 15px;
+    }
+    
+    .drop-zone-icon {
+        font-size: 2.5rem;
+    }
+    
+    .drop-zone-text {
+        font-size: 1.1rem;
+    }
+    
+    .analyze-btn {
+        padding: 12px 25px !important;
+        font-size: 1rem !important;
+    }
+    
+    .files-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .file-item-name {
+        font-size: 0.9rem;
+    }
+}
+
+/* Список выбранных файлов */
+.files-list-container {
+    display: none;
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: var(--shadow-light);
+}
+
+.files-list-container.show {
+    display: block;
+}
+
+.files-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e7eb;
+    margin-bottom: 15px;
+}
+
+.files-count {
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--primary-color);
+}
+
+.files-total-info {
+    font-size: 0.95rem;
+    color: var(--secondary-text);
+}
+
+.files-list {
+    min-height: 50px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f9fafb;
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+    cursor: move;
+}
+
+.file-item:hover {
+    background: #f3f4f6;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.file-item.sortable-ghost {
+    opacity: 0.4;
+    background: #e5e7eb;
+}
+
+.file-item.sortable-drag {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.file-drag-handle {
+    color: #9ca3af;
+    font-size: 1.2rem;
+    margin-right: 12px;
+    cursor: grab;
+}
+
+.file-drag-handle:active {
+    cursor: grabbing;
+}
+
+.file-item-order {
+    background: var(--primary-gradient);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-semibold);
+    font-size: 0.9rem;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.file-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-item-name {
+    font-weight: var(--font-weight-medium);
+    color: var(--primary-text);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-item-meta {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+}
+
+.file-item-remove {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.file-item-remove:hover {
+    color: #dc2626;
+    transform: scale(1.1);
+} 

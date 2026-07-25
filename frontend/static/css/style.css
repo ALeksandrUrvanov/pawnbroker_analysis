@@ -1,0 +1,45 @@
+/* Импорт всех модулей в правильном порядке */
+@import url('modules/base.css');
+@import url('modules/components.css');
+@import url('modules/file-upload.css');
+
+/* Модули диаризации */
+@import url('modules/results-container.css');
+@import url('modules/call-info.css');
+@import url('modules/speakers.css');
+@import url('modules/topics.css');
+@import url('modules/gpt-analysis.css');
+@import url('modules/diarization-animations.css');
+
+/* Модуль диалогов */
+@import url('modules/dialogues.css');
+
+/* Глобальные настройки для предотвращения горизонтального скролла */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden; /* Убираем горизонтальный скролл для всей страницы */
+}
+
+/* Правила для правильного переноса текста во всех элементах */
+.container, .container-fluid, .row, .col, [class*="col-"] {
+    overflow-x: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Специальные правила для блоков с контентом */
+.card, .card-body, .alert, .list-group-item {
+    overflow-x: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Правила для текстовых элементов */
+p, div, span, h1, h2, h3, h4, h5, h6 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+} 

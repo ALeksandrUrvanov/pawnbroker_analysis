@@ -1,0 +1,18 @@
+# FastAPI и веб-сервер
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# HTTP клиент для audio pipeline
+httpx==0.28.1
+
+# Загрузка файлов
+python-multipart==0.0.20
+
+# Шаблоны
+jinja2==3.1.5
+
+# OpenRouter (Claude + Gemini) через OpenAI-совместимый API
+openai>=1.60.0
+
+# Экспорт в Word
+python-docx==1.1.2

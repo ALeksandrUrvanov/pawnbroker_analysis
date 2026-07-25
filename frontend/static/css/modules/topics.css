@@ -1,0 +1,203 @@
+/* Темы звонков - базовые стили */
+.call-topics {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-light);
+}
+
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.topic-card {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(16, 185, 129, 0.05));
+    border: 1px solid var(--pale-blue);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    transition: var(--transition-transform);
+}
+
+.topic-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-light);
+}
+
+.topic-name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--dark-blue);
+    margin-bottom: 8px;
+}
+
+.topic-confidence {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.topic-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.topic-keyword {
+    background: rgba(52, 211, 153, 0.2);
+    color: var(--dark-blue);
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ===== НОВЫЕ СТИЛИ ДЛЯ ПОЭТАПНОГО ПОКАЗА ===== */
+
+/* Темы звонков - НОВЫЙ ДИЗАЙН */
+.call-topics-section {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.05) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.call-topics-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #059669, #047857);
+}
+
+.topics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-start;
+}
+
+.topics-header h5 {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.topics-header .call-type-badge {
+    margin-left: 1rem;
+}
+
+.call-type-badge.call-type-incoming {
+    background: rgba(59, 130, 246, 0.1);
+    color: #2563eb;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.call-type-badge.call-type-outgoing {
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.topics-content {
+    display: grid;
+    gap: 1rem;
+}
+
+.topic-card.topic-primary {
+    border-left: 4px solid #10b981;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.topic-card.topic-analyzing {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(156, 163, 175, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.topic-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.topic-confidence {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    gap: 0.25rem;
+}
+
+.topic-confidence.confidence-high {
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.topic-confidence.confidence-medium {
+    background: rgba(251, 191, 36, 0.1);
+    color: #d97706;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.topic-confidence.confidence-low {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Стили для тем с ошибками */
+.topic-card.topic-error {
+    background: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.topic-card.topic-error .topic-name {
+    font-weight: 500;
+}
+
+/* Унифицированный зелёный стиль для карточек */
+.call-topics,
+.speakers-info,
+.diarization-segments {
+    background: linear-gradient(135deg, rgba(167, 243, 208, 0.1), rgba(52, 211, 153, 0.05));
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Добавляю зеленый кант для блока "Тема звонка" */
+.call-topics::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #059669, #047857);
+}
+
+/* Выравнивание header темы */
+.topics-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+} 

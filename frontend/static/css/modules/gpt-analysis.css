@@ -1,0 +1,171 @@
+/* Анализ ChatGPT */
+.gpt-analysis-section {
+    background: linear-gradient(135deg, rgba(167, 243, 208, 0.1), rgba(52, 211, 153, 0.05));
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.gpt-analysis-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #059669, #047857);
+}
+
+.analysis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.analysis-header h5 {
+    margin: 0 0 1rem 0;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.analysis-content {
+    display: grid;
+    gap: 1rem;
+}
+
+.analysis-summary {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.analysis-summary h6 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.analysis-summary p {
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+/* Стили для речевой аналитики */
+.speech-analytics {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    margin-top: 1rem;
+}
+
+.speech-analytics h6 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.speech-analytics p {
+    margin: 0 0 0.75rem 0;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.speech-analytics p:last-child {
+    margin-bottom: 0;
+}
+
+/* Цветовое кодирование для критериев */
+.criterion-analyzed {
+    color: var(--text-primary);
+}
+
+.criterion-not-analyzed {
+    color: var(--text-primary);
+}
+
+.criterion-examples {
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Рекомендации */
+.recommendations {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.recommendations p {
+    margin: 0 0 0.5rem 0;
+}
+
+.recommendations ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.recommendations li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+/* Статистика обработки */
+.analysis-stats {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+/* Прокручиваемое окно для стенограммы */
+.analysis-text {
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    font-size: 1rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Кастомный скроллбар для стенограммы */
+.analysis-text::-webkit-scrollbar {
+    width: 10px;
+}
+
+.analysis-text::-webkit-scrollbar-track {
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 5px;
+}
+
+.analysis-text::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.5);
+    border-radius: 5px;
+}
+
+.analysis-text::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.7);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .gpt-analysis-section {
+        padding: 1rem;
+    }
+    
+    .speech-analytics {
+        padding: 0.75rem;
+    }
+} 

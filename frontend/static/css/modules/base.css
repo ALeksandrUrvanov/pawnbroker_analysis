@@ -1,0 +1,129 @@
+/* CSS переменные - Сине-голубая схема */
+:root {
+    /* Основные цвета */
+    --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+    --secondary-gradient: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%);
+    --accent-gradient: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+    
+    /* Сине-голубая палитра */
+    --dark-blue: #1e3a8a;
+    --blue: #3b82f6;
+    --light-blue: #60a5fa;
+    --pale-blue: #dbeafe;
+    --accent-cyan: #22d3ee;
+    
+    /* Статусные цвета */
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #06b6d4;
+    
+    /* Фоны и поверхности */
+    --bg-overlay: rgba(255, 255, 255, 0.95);
+    --bg-card: rgba(255, 255, 255, 0.98);
+    --bg-hover: rgba(59, 130, 246, 0.1);
+    
+    /* Тени */
+    --shadow-light: 0 4px 6px rgba(30, 58, 138, 0.1);
+    --shadow-medium: 0 8px 25px rgba(30, 58, 138, 0.15);
+    --shadow-heavy: 0 15px 35px rgba(30, 58, 138, 0.2);
+    --shadow-blue: 0 4px 20px rgba(59, 130, 246, 0.3);
+    
+    /* Радиусы */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 25px;
+    
+    /* Переходы */
+    --transition-base: 0.3s ease;
+    --transition-transform: transform 0.3s ease, box-shadow 0.3s ease;
+    --transition-colors: background-color 0.3s ease, border-color 0.3s ease;
+    
+    /* Шрифты */
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    /* Текст */
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+}
+
+/* Базовые стили */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 15px;
+    color: #1f2937;
+}
+
+.container {
+    background: var(--bg-overlay);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-heavy);
+    backdrop-filter: blur(12px);
+    margin-bottom: 20px;
+    border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+/* Заголовки */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--dark-blue);
+    font-weight: var(--font-weight-bold);
+}
+
+.display-4 {
+    background: var(--secondary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: var(--font-weight-bold);
+}
+
+/* Пользовательские скроллбары */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(219, 234, 254, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-blue);
+}
+
+/* Общие анимации */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        margin-bottom: 15px;
+        padding: 20px;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+} 

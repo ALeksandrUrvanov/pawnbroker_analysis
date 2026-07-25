@@ -1,0 +1,75 @@
+/* Общая информация о звонке */
+.call-info {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--pale-blue);
+    overflow-x: hidden;
+}
+
+.call-info-header {
+    display: flex;
+    align-items: center;
+    justify-content: between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.call-type-badge {
+    padding: 8px 16px;
+    border-radius: var(--radius-xl);
+    font-weight: var(--font-weight-semibold);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.call-type-incoming {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.call-type-outgoing {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.call-type-unknown {
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.call-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.call-stat {
+    text-align: center;
+    padding: 15px;
+    background: rgba(167, 243, 208, 0.1);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.call-stat-label {
+    font-size: 0.8rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: 5px;
+}
+
+.call-stat-value {
+    font-size: 1.2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--dark-blue);
+} 

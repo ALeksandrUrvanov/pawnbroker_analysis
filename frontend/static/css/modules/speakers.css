@@ -1,0 +1,122 @@
+/* Информация о спикерах */
+.speakers-info {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-light);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Добавляю зеленый кант для блока "Анализ спикеров" */
+.speakers-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #059669, #047857);
+}
+
+.speakers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.speaker-card {
+    background: linear-gradient(135deg, rgba(167, 243, 208, 0.1), rgba(52, 211, 153, 0.05));
+    border: 2px solid var(--pale-blue);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    transition: var(--transition-transform);
+}
+
+.speaker-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-blue);
+}
+
+.speaker-card.speaker-0 {
+    border-left: 4px solid #059669;
+}
+
+.speaker-card.speaker-1 {
+    border-left: 4px solid #0d9488;
+}
+
+.speaker-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.speaker-icon {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+.speaker-card.speaker-0 .speaker-icon {
+    color: #059669;
+}
+
+.speaker-card.speaker-1 .speaker-icon {
+    color: #0d9488;
+}
+
+.speaker-name {
+    font-weight: var(--font-weight-bold);
+    color: var(--dark-blue);
+    font-size: 1.1rem;
+}
+
+.speaker-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.speaker-stat {
+    text-align: center;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: var(--radius-sm);
+}
+
+.speaker-stat-label {
+    font-size: 0.7rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    font-weight: var(--font-weight-semibold);
+}
+
+.speaker-stat-value {
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--dark-blue);
+}
+
+/* Анимации для ролей спикеров */
+.speaker-card.analyzing {
+    position: relative;
+    overflow: hidden;
+    animation: analyzing 2s ease-in-out infinite;
+}
+
+.speaker-card.analyzing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+.speaker-name.role-updated {
+    animation: roleUpdated 0.8s ease-out;
+} 
